@@ -54,8 +54,8 @@ def plans(key, kind_id, kind_en, items):
     out = []
     for i, (h, price, lines) in enumerate(items):
         lis = ''.join(tag('li', e(a), e(b)) for a, b in lines)
-        out.append(f'<article class="plan{" dark" if i == 2 else ""}" style="animation-delay:{i*70}ms">' + tag('h3', f'{h} jam', f'{h} hours')
-                   + f'<p class="price">Rp {price}</p><ul>{lis}</ul>' + tag('a', 'Pilih paket ini', 'Choose this', f' class="btn" href="#book" data-pick="{key}-{h}"') + '</article>')
+        out.append(f'<article class="plan{" dark" if i == 2 else ""}" style="animation-delay:{i*70}ms">' + (tag('span', 'Paling lengkap', 'Most complete', ' class="badge"') if i == 2 else '') + tag('h3', f'{h} jam', f'{h} hours')
+                   + f'<p class="price"><small>Rp</small>{price}</p><ul>{lis}</ul>' + tag('a', 'Pilih paket ini', 'Choose this', f' class="btn" href="#book" data-pick="{key}-{h}"') + '</article>')
     return ''.join(out)
 
 tabs = ''.join(tag('button', a, b, f' role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="{"true" if k == "foto" else "false"}"') for k, a, b, _ in KINDS)
@@ -182,7 +182,7 @@ page = f"""<!doctype html>
   </ol>
 </section>
 
-<section id="faq" class="light"><div class="faq">{tag('p', 'Tanya jawab', 'FAQ', ' class="eyebrow"')}{tag('h2', 'Yang sering <em>ditanyakan</em>', 'Before <em>you ask</em>', ' data-reveal style="margin-bottom:36px"')}{faq}</div></section>
+<section id="faq" class="light"><div class="faq"><div class="faq-side">{tag('p', 'Tanya jawab', 'FAQ', ' class="eyebrow"')}{tag('h2', 'Yang sering <em>ditanyakan</em>', 'Before <em>you ask</em>', ' data-reveal')}{tag('p', 'Belum ketemu jawabannya? Tanya langsung saja.', "Didn't find your answer? Just ask us.")}{tag('a', 'Chat WhatsApp', 'Message us', f' class="btn" href="https://wa.me/{WA}" target="_blank" rel="noopener"')}</div><div>{faq}</div></div></section>
 
 <section id="book" class="book">
   <img class="bg" src="{P('093')}" alt="" loading="lazy">
@@ -193,7 +193,7 @@ page = f"""<!doctype html>
     {field('Paket', 'Package', f'<select name="package">{tag("option", "Belum tahu", "Not sure yet", " value=none")}{options}{tag("option", "Lainnya", "Something else", " value=other")}</select>', ' class="full"')}
     {field('Lokasi', 'Location', f'<input name="location" placeholder="Banjar, desa, atau tempat acara"{en("Banjar, village or venue", "data-en-placeholder")}>', ' class="full"')}
     {field('Pesan', 'Message', '<textarea name="message" rows="3"></textarea>', ' class="full"')}
-    <div class="full">{tag('button', 'Kirim lewat WhatsApp', 'Send on WhatsApp', ' class="btn gold" type="submit"')}</div>
+    <div class="full"><button class="btn" type="submit">{SVG}{tag('span', 'Kirim lewat WhatsApp', 'Send on WhatsApp')}</button></div>
     <p class="full" id="sent" role="status"></p>
   </form>
 </section>
