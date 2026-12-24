@@ -34,7 +34,7 @@ COMBO = [(h, price, [(f'Semua isi paket foto {h} jam', f'Everything in the {h}-h
                      (f'Hemat Rp{save} dibanding pesan terpisah', f'Rp {save} less than booking them separately')])
          for h, price, save in [('4', '1.900.000', '200.000'), ('6', '2.450.000', '250.000'), ('8', '3.150.000', '350.000')]]
 KINDS = [('foto', 'Foto', 'Photo', PHOTO), ('video', 'Video', 'Video', VIDEO), ('combo', 'Foto + Video', 'Photo + Video', COMBO)]
-FILMS = [('vzd5fHxFhcw', 'Pawiwahan Andika & Mila', "Andika & Mila's wedding ceremony"),
+FILMS = [('vzd5fHxFhcw', 'Pawiwahan di Belumbang', 'A wedding ceremony in Belumbang'),
          ('l0dCrU6IO74', 'Metatah massal di Desa Samsam', 'Village tooth filing in Samsam')]
 FAQ = [
     ('Acara apa saja yang bisa diliput?', 'Which ceremonies do you cover?',
