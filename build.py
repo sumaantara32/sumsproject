@@ -34,8 +34,8 @@ COMBO = [(h, price, [(f'Semua isi paket foto {h} jam', f'Everything in the {h}-h
                      (f'Hemat Rp{save} dibanding pesan terpisah', f'Rp {save} less than booking them separately')])
          for h, price, save in [('4', '1.900.000', '200.000'), ('6', '2.450.000', '250.000'), ('8', '3.150.000', '350.000')]]
 KINDS = [('foto', 'Foto', 'Photo', PHOTO), ('video', 'Video', 'Video', VIDEO), ('combo', 'Foto + Video', 'Photo + Video', COMBO)]
-FILMS = [('vzd5fHxFhcw', 'Pawiwahan di Belumbang', 'A wedding ceremony in Belumbang'),
-         ('l0dCrU6IO74', 'Metatah massal di Desa Samsam', 'Village tooth filing in Samsam')]
+FILMS = [('vzd5fHxFhcw', 'Pawiwahan', 'Pawiwahan'),
+         ('l0dCrU6IO74', 'Metatah', 'Metatah')]
 FAQ = [
     ('Acara apa saja yang bisa diliput?', 'Which ceremonies do you cover?',
      'Pawiwahan, metatah atau mepandes, tiga bulanan, ulang tahun, dan acara keluarga lain. Kalau acaranya beda, tanyakan saja.',
@@ -112,7 +112,7 @@ page = f"""<!doctype html>
 <meta property="og:description" content="{DESC}">
 <meta property="og:image" content="{P('095')}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>{PICK}</script>
 <script type="application/ld+json">{json.dumps(ld)}</script>
@@ -157,7 +157,7 @@ page = f"""<!doctype html>
 <div class="reel" aria-hidden="true"><div class="row">{reel(['016','030','049','092','102','038','073','012'])}</div><div class="row rev">{reel(['026','041','081','094','105','047','070','087'])}</div></div>
 
 <section id="films" style="background:var(--ink2)">
-  {head_('Video', 'Films', 'Lihat <em>suasananya</em>', 'See it <em>moving</em>', 'Dua cuplikan dari upacara yang pernah kami rekam.', "Two films from ceremonies we've covered.")}
+  <div class="head" data-reveal><div>{tag('p', 'Video', 'Films', ' class="eyebrow"')}{tag('h2', 'Lihat <em>suasananya</em>', 'See it <em>moving</em>')}</div>{tag('a', 'Lihat video lainnya ↗', 'Watch more videos ↗', ' class="btn more" href="https://www.youtube.com/channel/UC5QJcCQH50vFJj5MzF7mt6w" target="_blank" rel="noopener"')}</div>
   <div class="films">{films}</div>
 </section>
 
