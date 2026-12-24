@@ -12,9 +12,7 @@ if (EN) {
   for (const at of ['alt', 'placeholder', 'aria-label', 'content']) $$(`[data-en-${at}]`).forEach(el => el.setAttribute(at, el.getAttribute(`data-en-${at}`)));
 }
 
-/* loader + header + menu */
-const done = () => $('#loader').classList.add('done');
-addEventListener('load', () => setTimeout(done, 500));
+/* header + menu */
 const header = $('header'), burger = $('#burger');
 const menu = open => { document.body.classList.toggle('menu', open); burger.setAttribute('aria-expanded', open); };
 burger.onclick = () => menu(!document.body.classList.contains('menu'));

@@ -112,13 +112,12 @@ page = f"""<!doctype html>
 <meta property="og:description" content="{DESC}">
 <meta property="og:image" content="{P('095')}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Poppins:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>{PICK}</script>
 <script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body>
-<div id="loader" aria-hidden="true">Sums Project</div>
 <header>
   <a class="logo" href="#top">Sums Project{tag('small', 'Upacara Bali', 'Bali Ceremonies')}</a>
   <button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
@@ -163,7 +162,7 @@ page = f"""<!doctype html>
 </section>
 
 <section id="packages" class="light">
-  {head_('Paket dan harga', 'Packages and prices', 'Pilih sesuai <em>panjang acara</em>', 'Priced by how long <em>you need us</em>', 'Belum yakin butuh berapa jam? Ceritakan susunan acaranya, nanti kami bantu hitung.', "Not sure how many hours? Tell us the running order and we'll help you work it out.")}
+  {head_('Paket dan harga', 'Packages and prices', 'Pilih sesuai <em>durasi acara</em>', 'Priced by how long <em>you need us</em>', 'Belum yakin butuh berapa jam? Ceritakan susunan acaranya, nanti kami bantu hitung.', "Not sure how many hours? Tell us the running order and we'll help you work it out.")}
   <div class="tabs" role="tablist">{tabs}</div>
   {panels}
   <ul class="promise">
