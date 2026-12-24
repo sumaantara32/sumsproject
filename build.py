@@ -128,8 +128,8 @@ page = f"""<!doctype html>
 <section class="hero">
   <div class="slides" aria-hidden="true">{slides}</div>
   <div class="in">
-    <div>{tag('p', 'Foto dan video upacara adat di Bali', 'Ceremony photography and film in Bali', ' class="eyebrow"')}
-    <h1><span class="line">{tag('span', 'Fokus saja ke upacara.', 'Be there for the ceremony.')}</span><span class="line"><span><em{en('Leave the camera to us.')}>Momennya biar kami.</em></span></span></h1></div>
+    <div>{tag('p', 'Sums Project · Tabanan, Bali', 'Sums Project · Tabanan, Bali', ' class="eyebrow"')}
+    <h1><span class="line">{tag('span', 'Foto dan video', 'Balinese ceremony')}</span><span class="line"><span><em{en('photography and film.')}>upacara adat di Bali.</em></span></span></h1></div>
     <div class="side">{tag('p', 'Kami memotret dan merekam pawiwahan, metatah, tiga bulanan, sampai acara keluarga. Berangkat dari Tabanan.', "We photograph and film Balinese weddings, tooth filings, baby ceremonies and family celebrations. We're based in Tabanan.")}
       <div class="btns">{tag('a', 'Cek tanggal', 'Check your date', ' class="btn gold" href="#book"')}{tag('a', 'Lihat foto-foto', 'See our work', ' class="btn" href="#stories"')}</div></div>
   </div>
@@ -138,7 +138,7 @@ page = f"""<!doctype html>
 
 <section class="light intro">
   <div class="duo"><figure data-wipe>{photo('013', 'Pengantin Bali saat upacara', 'A Balinese bride and groom during the ceremony')}</figure><figure data-wipe data-speed="-0.08">{photo('020', 'Pasangan berbusana adat Bali', 'A couple in Balinese ceremonial dress')}</figure></div>
-  <div data-reveal>{tag('p', 'Sums Project, sejak 2017', 'Sums Project, since 2017', ' class="eyebrow"')}{tag('h2', 'Yang sering terlewat, <em>justru yang dikangenin.</em>', "The little things are <em>what you'll miss most.</em>")}
+  <div data-reveal>{tag('p', 'Sums Project, sejak 2017', 'Sums Project, since 2017', ' class="eyebrow"')}{tag('h2', 'Ada momen yang baru kelihatan <em>setelah fotonya jadi.</em>', 'Some moments <em>you only see in the photos.</em>')}
   {tag('p', 'Ibu yang membetulkan kamen anaknya. Bapak yang diam-diam terharu. Si kecil yang ketiduran sebelum gilirannya natab. Di hari upacara, keluarga terlalu sibuk untuk melihat semuanya. Di situlah kami bekerja.', 'A mother fixing her daughter\'s kamen. A father quietly tearing up. A little one asleep before the blessing reaches them. Families are far too busy on the day to see it all. That is where we come in.')}</div>
 </section>
 
