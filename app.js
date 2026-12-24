@@ -4,6 +4,14 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const img = (dir, k) => window.IMG ? IMG[k] : `assets/${dir}/${k}.webp`;
 
+/* language: the page is written in Indonesian, swap in English when picked */
+const EN = document.documentElement.lang === 'en';
+const L = (id, en) => EN ? en : id;
+if (EN) {
+  $$('[data-en]').forEach(el => el.innerHTML = el.dataset.en);
+  for (const at of ['alt', 'placeholder', 'aria-label', 'content']) $$(`[data-en-${at}]`).forEach(el => el.setAttribute(at, el.getAttribute(`data-en-${at}`)));
+}
+
 /* loader + header + menu */
 const done = () => $('#loader').classList.add('done');
 addEventListener('load', () => setTimeout(done, 500));
@@ -16,7 +24,7 @@ addEventListener('keydown', e => e.key === 'Escape' && menu(false));
 /* hero slideshow */
 const slides = $$('.slides img'), pause = $('#pause');
 let cur = 0, playing = !still;
-const label = () => { pause.textContent = playing ? 'Jeda' : 'Putar'; pause.setAttribute('aria-pressed', !playing); };
+const label = () => { pause.textContent = playing ? L('Jeda', 'Pause') : L('Putar', 'Play'); pause.setAttribute('aria-pressed', !playing); };
 pause.onclick = () => { playing = !playing; label(); };
 label();
 setInterval(() => {
@@ -33,8 +41,8 @@ STORIES.forEach((s, i) => {
   const b = document.createElement('button');
   b.className = 'story'; b.dataset.cat = s.cat; b.setAttribute('data-reveal', '');
   b.innerHTML = `<img src="${img('t', s.cover)}" width="${w}" height="${h}" alt="" loading="lazy"><span><small></small><b></b></span>`;
-  $('b', b).textContent = s.title;
-  $('small', b).textContent = `${s.loc} · ${s.photos.length} foto`;
+  $('b', b).textContent = L(s.title, s.titleEn);
+  $('small', b).textContent = `${s.loc} · ${s.photos.length} ${L('foto', 'photos')}`;
   b.onclick = () => openStory(i);
   grid.append(b);
 });
@@ -48,16 +56,17 @@ const box = $('#box'), stage = $('#stage'), thumbs = $('#thumbs');
 let story, n = 0;
 function show(i) {
   n = (i + story.photos.length) % story.photos.length;
-  stage.innerHTML = `<img src="${img('p', story.photos[n])}" alt="${story.title}, photo ${n + 1}"><button class="arrow l" aria-label="Previous">‹</button><button class="arrow r" aria-label="Next">›</button>`;
+  stage.innerHTML = `<img src="${img('p', story.photos[n])}" alt=""><button class="arrow l" aria-label="${L('Sebelumnya', 'Previous')}">‹</button><button class="arrow r" aria-label="${L('Berikutnya', 'Next')}">›</button>`;
   $('.l', stage).onclick = () => show(n - 1);
   $('.r', stage).onclick = () => show(n + 1);
+  $('img', stage).alt = `${L(story.title, story.titleEn)}, ${L('foto', 'photo')} ${n + 1}`;
   $('#count').textContent = `${n + 1} / ${story.photos.length}`;
   $$('button', thumbs).forEach((t, k) => { t.setAttribute('aria-current', k === n); if (k === n) t.scrollIntoView({ block: 'nearest', inline: 'center' }); });
 }
 function openStory(i) {
   story = STORIES[i];
-  $('#boxt').textContent = story.title;
-  thumbs.innerHTML = story.photos.map((k, j) => `<button aria-label="Photo ${j + 1}"><img src="${img('t', k)}" alt="" loading="lazy"></button>`).join('');
+  $('#boxt').textContent = L(story.title, story.titleEn);
+  thumbs.innerHTML = story.photos.map((k, j) => `<button aria-label="${L('Foto', 'Photo')} ${j + 1}"><img src="${img('t', k)}" alt="" loading="lazy"></button>`).join('');
   $$('button', thumbs).forEach((t, j) => t.onclick = () => show(j));
   box.showModal(); show(0);
 }
@@ -89,10 +98,11 @@ $$('[data-pick]').forEach(a => a.addEventListener('click', () => { form.elements
 form.onsubmit = e => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(form));
-  const text = `Halo Sums Project!\nNama: ${f.name}\nTanggal: ${f.date}\nPaket: ${f.package}\nLokasi: ${f.location || '-'}\n${f.message || ''}`;
+  const pack = form.elements.package.selectedOptions[0].textContent;
+  const text = `${L('Halo', 'Hi')} Sums Project!\n${L('Nama', 'Name')}: ${f.name}\n${L('Tanggal', 'Date')}: ${f.date}\n${L('Paket', 'Package')}: ${pack}\n${L('Lokasi', 'Location')}: ${f.location || '-'}\n${f.message || ''}`;
   const url = `https://wa.me/6282247436202?text=${encodeURIComponent(text)}`;
   const s = $('#sent');
-  s.innerHTML = 'Membuka WhatsApp. Kalau tidak terbuka, <a target="_blank" rel="noopener"><u>ketuk di sini</u></a>.';
+  s.innerHTML = `${L('Membuka WhatsApp. Kalau tidak terbuka,', 'Opening WhatsApp. If nothing happens,')} <a target="_blank" rel="noopener"><u>${L('ketuk di sini', 'tap here')}</u></a>.`;
   $('a', s).href = url;
   window.open(url, '_blank', 'noopener');
 };
