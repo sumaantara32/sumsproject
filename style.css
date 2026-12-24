@@ -219,4 +219,16 @@ form .btn svg{width:20px;height:20px;fill:currentColor}
 @media(max-width:900px){.faq{grid-template-columns:1fr}.faq-side{position:static}}
 @media(max-width:560px){summary{font-size:17px;padding:16px 14px 16px 18px}details p{padding:0 18px 20px}.tabs button{padding:0 16px;letter-spacing:.1em}form{grid-template-columns:1fr;margin:0 -8px}}
 .price,.promise b,summary,.story b{font-variant-numeric:lining-nums}
-select{appearance:none;padding-right:46px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23765625' stroke-width='1.6'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 18px center}
+select{appearance:none;padding-right:46px;background:#12090940 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23d3ae6a' stroke-width='1.6'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 18px center}
+/* see-through form */
+.book .bg{opacity:.34}
+.book::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#120909e6,#12090966)}
+.book>div,form{z-index:1}
+form{background:#ffffff0d;border:1px solid #ffffff2e;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--paper);color-scheme:dark;box-shadow:none}
+label{color:var(--paper)}
+input,select,textarea{background-color:#12090940;border-color:#ffffff40;color:var(--paper)}
+input::placeholder{color:#f6f1e999}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+form .btn{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+form .btn::before{background:var(--paper)}
+@media(max-width:900px){.book::after{background:#120909a6}}
