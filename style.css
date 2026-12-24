@@ -25,7 +25,7 @@ section{padding:clamp(80px,11vw,160px) var(--pad);position:relative}
 .btn.gold::before{background:var(--paper)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-#loader{position:fixed;inset:0;z-index:100;background:var(--ink);display:none;place-items:center;font:italic 44px var(--serif);color:var(--gold);transition:opacity .7s,visibility .7s}
+#loader{position:fixed;inset:0;z-index:100;background:var(--ink);display:none;place-items:center;font:500 38px 'Poppins',sans-serif;color:var(--gold);transition:opacity .7s,visibility .7s}
 .js #loader{display:grid;animation:bye .7s 2.5s forwards}
 #loader.done{opacity:0;visibility:hidden}
 @keyframes bye{to{opacity:0;visibility:hidden}}

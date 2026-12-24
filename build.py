@@ -112,7 +112,7 @@ page = f"""<!doctype html>
 <meta property="og:description" content="{DESC}">
 <meta property="og:image" content="{P('095')}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Poppins:wght@500&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>{PICK}</script>
 <script type="application/ld+json">{json.dumps(ld)}</script>
