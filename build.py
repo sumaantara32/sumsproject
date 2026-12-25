@@ -121,7 +121,7 @@ page = f"""<!doctype html>
 <header>
   <a class="logo" href="#top">Sums Project{tag('small', 'Upacara Bali', 'Bali Ceremonies')}</a>
   <button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
-  <nav aria-label="Menu">{tag('a', 'Karya', 'Work', ' href="#stories"')}{tag('a', 'Video', 'Films', ' href="#films"')}{tag('a', 'Paket', 'Packages', ' href="#packages"')}{tag('a', 'Tanya Jawab', 'FAQ', ' href="#faq"')}{tag('a', 'Booking', 'Book', ' href="#book"')}</nav>
+  <nav aria-label="Menu">{tag('a', 'Karya', 'Work', ' href="#stories"')}{tag('a', 'Video', 'Films', ' href="#films"')}{tag('a', 'Paket', 'Packages', ' href="#packages"')}{tag('a', 'Tanya Jawab', 'FAQ', ' href="#faq"')}{tag('a', 'Booking', 'Book', ' href="#book"')}<img class="navbg" src="assets/p/042.webp" alt="" loading="lazy"><div class="navfoot"><a class="navwa" href="https://wa.me/{WA}" target="_blank" rel="noopener">{SVG}{tag('span', 'Chat WhatsApp', 'Message us')}</a><p><a href="https://www.instagram.com/sumsproject22/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UC5QJcCQH50vFJj5MzF7mt6w" target="_blank" rel="noopener">YouTube</a></p></div></nav>
 </header>
 <main id="top">
 <section class="hero">
