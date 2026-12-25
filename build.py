@@ -135,13 +135,13 @@ page = f"""<!doctype html>
   <button id="pause" aria-pressed="false">Jeda</button>
 </section>
 
-<section class="light intro">
-  <div class="duo"><figure data-wipe>{photo('013', 'Pengantin Bali saat upacara', 'A Balinese bride and groom during the ceremony')}</figure><figure data-wipe data-speed="-0.08">{photo('020', 'Pasangan berbusana adat Bali', 'A couple in Balinese ceremonial dress')}</figure></div>
-  <div data-reveal>{tag('p', 'Sums Project, sejak 2017', 'Sums Project, since 2017', ' class="eyebrow"')}{tag('h2', 'Ada momen yang baru kelihatan <em>setelah fotonya jadi.</em>', 'Some moments <em>you only see in the photos.</em>')}
-  {tag('p', 'Ibu yang membetulkan kamen anaknya. Bapak yang diam-diam terharu. Si kecil yang ketiduran sebelum gilirannya natab. Di hari upacara, keluarga terlalu sibuk untuk melihat semuanya. Di situlah kami bekerja.', 'A mother fixing her daughter\'s kamen. A father quietly tearing up. A little one asleep before the blessing reaches them. Families are far too busy on the day to see it all. That is where we come in.')}</div>
+<section class="intro">
+  <div class="ih" data-reveal>{tag('p', 'Sums Project, sejak 2017', 'Sums Project, since 2017', ' class="eyebrow"')}{tag('h2', 'Ada momen yang baru kelihatan <em>setelah fotonya jadi.</em>', 'Some moments <em>you only see in the photos.</em>')}<i class="rule" aria-hidden="true"></i></div>
+  <div class="duo" data-reveal><figure>{photo('013', 'Pengantin Bali saat upacara', 'A Balinese bride and groom during the ceremony')}</figure><figure>{photo('020', 'Pasangan berbusana adat Bali', 'A couple in Balinese ceremonial dress')}</figure></div>
+  <div class="it" data-reveal>{tag('p', 'Ibu yang membetulkan kamen anaknya. Bapak yang diam-diam terharu. Si kecil yang ketiduran sebelum gilirannya natab. Di hari upacara, keluarga terlalu sibuk untuk melihat semuanya. Di situlah kami bekerja.', 'A mother fixing her daughter\'s kamen. A father quietly tearing up. A little one asleep before the blessing reaches them. Families are far too busy on the day to see it all. That is where we come in.')}</div>
 </section>
 
-<section class="light" style="padding-top:0">
+<section class="light">
   <div class="services">
     {service('016', 'Upacara pawiwahan', 'A wedding ceremony', 'Pawiwahan', 'Weddings', 'Dari berhias di rumah, persembahyangan, sampai foto bersama keluarga besar.', 'From getting dressed at home to the prayers and the big family photos.')}
     {service('042', 'Upacara metatah', 'A tooth filing ceremony', 'Metatah', 'Tooth Filing', 'Untuk satu keluarga maupun metatah massal di desa.', 'For one family, or a whole village doing mepandes together.')}

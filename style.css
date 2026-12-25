@@ -59,12 +59,6 @@ body.menu #burger i+i{transform:rotate(-45deg)}
 
 @keyframes roll{to{transform:translateX(-50%)}}
 
-.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,7vw,120px);align-items:center}
-.duo{position:relative;padding-bottom:18%}
-.duo figure{overflow:hidden;aspect-ratio:3/4;width:68%}
-.duo figure+figure{position:absolute;right:0;bottom:0;width:52%;border:10px solid var(--paper)}
-.duo img{width:100%;height:100%;object-fit:cover}
-.intro p{margin-top:24px;max-width:500px}
 
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .svc{position:relative;aspect-ratio:3/4.3;overflow:hidden;color:var(--paper)}
@@ -151,7 +145,7 @@ dialog[open]{display:flex;flex-direction:column;animation:fade .35s}
 nav{position:fixed;inset:0;height:100dvh;overflow-y:auto;isolation:isolate;background:var(--ink);flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;padding:112px 32px calc(28px + env(safe-area-inset-bottom));font:500 30px var(--serif);text-transform:none;letter-spacing:0;visibility:hidden;opacity:0;transition:.4s;counter-reset:menu}
 body.menu nav{visibility:visible;opacity:1}
 body.menu header{backdrop-filter:none}
-.intro,.book,.team{grid-template-columns:1fr}
+.book,.team{grid-template-columns:1fr}
 .services{grid-template-columns:1fr}
 .svc{aspect-ratio:4/5}
 .films{grid-template-columns:1fr}
@@ -269,3 +263,30 @@ body.menu nav>a:nth-of-type(5){transition-delay:.24s}
 .navfoot p a{padding:10px 0}
 body.menu #wa,body.menu .wa{visibility:hidden}
 }
+
+/* intro: two arches */
+.intro{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"duo head" "duo text";column-gap:clamp(40px,7vw,120px);align-content:center;background:#1a0d0d;overflow:hidden}
+.ih{grid-area:head;align-self:end}
+.it{grid-area:text;align-self:start}
+.it p{margin-top:24px;max-width:500px;color:#d9cfc2}
+.rule{display:block;width:44px;height:1px;margin-top:26px;background:var(--gold)}
+.duo{grid-area:duo;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px);width:100%;max-width:520px;justify-self:center;padding-bottom:44px}
+.js .duo[data-reveal]{opacity:1;transform:none}
+.duo figure{margin:0;overflow:hidden;aspect-ratio:.55;border-radius:999px 999px 6px 6px;isolation:isolate}
+.duo figure+figure{translate:0 44px;border-radius:6px 6px 999px 999px}
+.duo img{width:100%;height:100%;object-fit:cover}
+.js .duo figure{opacity:0;transform:translateY(90px);transition:opacity 1.3s cubic-bezier(.22,1,.36,1),transform 1.5s cubic-bezier(.22,1,.36,1)}
+.js .duo figure+figure{transform:translateY(-90px);transition-delay:.2s}
+.js .duo img{transform:scale(1.22);transition:transform 2.8s cubic-bezier(.22,1,.36,1)}
+.js .duo.in figure{opacity:1;transform:none}
+.js .duo.in img{transform:none}
+.ih .rule{transition:width 1s cubic-bezier(.22,1,.36,1) .6s}
+.js .ih:not(.in) .rule{width:0}
+@media(max-width:900px){
+.intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "duo" "text";text-align:center}
+.rule{margin-inline:auto}
+.duo{margin-top:34px;max-width:420px}
+.it p{margin-inline:auto;margin-top:34px}
+}
+@media(prefers-reduced-motion:reduce){.js .duo figure,.js .duo img{opacity:1;transform:none;transition:none}}
+.it p{text-wrap:pretty}
