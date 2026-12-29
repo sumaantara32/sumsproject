@@ -37,6 +37,12 @@ KINDS = [('foto', 'Foto', 'Photo', PHOTO), ('video', 'Video', 'Video', VIDEO), (
 FILMS = [('vzd5fHxFhcw', 'Pawiwahan', 'Pawiwahan'),
          ('l0dCrU6IO74', 'Metatah', 'Metatah')]
 FAQ = [
+    ('Sums Project itu apa?', 'What is Sums Project?',
+     'Sums Project adalah jasa foto dan video upacara adat Bali yang berbasis di Kerambitan, Tabanan, sejak 2017. Kami meliput pawiwahan, metatah, tiga bulanan, dan acara keluarga.',
+     'Sums Project is a photography and video service for Balinese ceremonies, based in Kerambitan, Tabanan, since 2017. We cover weddings (pawiwahan), tooth filing (metatah), three-month ceremonies and family events.'),
+    ('Berapa harga foto dan video upacara di Tabanan?', 'How much does ceremony photography cost in Tabanan?',
+     'Harganya terjangkau dan jelas sejak awal. Untuk 4 jam: paket foto Rp900.000, video Rp1.200.000, foto dan video Rp1.900.000. Ada juga pilihan 6 dan 8 jam.',
+     'Prices are affordable and published up front. For 4 hours: photos Rp 900,000, video Rp 1,200,000, photos and video Rp 1,900,000. 6 and 8-hour packages are also available.'),
     ('Acara apa saja yang bisa diliput?', 'Which ceremonies do you cover?',
      'Pawiwahan, metatah atau mepandes, tiga bulanan, ulang tahun, dan acara keluarga lain. Kalau acaranya beda, tanyakan saja.',
      'Balinese weddings (pawiwahan), tooth filing (metatah), three-month ceremonies, birthdays and other family events. Planning something else? Just ask.'),
@@ -89,14 +95,24 @@ def promise(b, be, t, te):
 def field(id_, en_, control, cls=''):
     return f'<label{cls}>{tag("span", id_, en_)}{control}</label>'
 
-TITLE = 'Sums Project | Foto &amp; Video Upacara Adat di Bali'
-TITLE_EN = 'Sums Project | Balinese Ceremony Photography &amp; Film'
+SITE = 'https://project.sumsstudio.id/'
+TITLE = 'Sums Project | Foto &amp; Video Pawiwahan &amp; Metatah di Tabanan, Bali'
+TITLE_EN = 'Sums Project | Balinese Wedding &amp; Ceremony Photography, Tabanan'
 DESC = 'Foto dan video pawiwahan, metatah, tiga bulanan, dan acara keluarga. Berbasis di Tabanan, Bali.'
 DESC_EN = 'Photography and video for Balinese weddings, tooth filing and family ceremonies. Based in Tabanan, Bali.'
 
-ld = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Sums Project", "description": DESC,
-      "telephone": "+" + WA, "email": "sumsproject22@gmail.com", "foundingDate": "2017",
-      "address": {"@type": "PostalAddress", "streetAddress": "Jl. Raya Pasut, Banjar Langan, Desa Belumbang, Kerambitan", "addressLocality": "Tabanan", "addressRegion": "Bali", "postalCode": "82161", "addressCountry": "ID"}}
+biz = {"@type": "ProfessionalService", "@id": SITE + "#business", "name": "Sums Project", "url": SITE, "description": DESC,
+       "slogan": "Foto dan video upacara adat di Bali", "image": SITE + "assets/og.jpg", "logo": SITE + "assets/icon.png",
+       "telephone": "+" + WA, "email": "sumsproject22@gmail.com", "foundingDate": "2017", "priceRange": "Rp900.000 - Rp3.150.000",
+       "address": {"@type": "PostalAddress", "streetAddress": "Jl. Raya Pasut, Banjar Langan, Desa Belumbang, Kerambitan", "addressLocality": "Tabanan", "addressRegion": "Bali", "postalCode": "82161", "addressCountry": "ID"},
+       "areaServed": [{"@type": "AdministrativeArea", "name": "Tabanan"}, {"@type": "AdministrativeArea", "name": "Bali"}],
+       "knowsAbout": ["Foto pawiwahan", "Video pawiwahan", "Foto metatah", "Foto tiga bulanan", "Balinese wedding photography", "Balinese ceremony videography"],
+       "sameAs": ["https://www.instagram.com/sumsproject22/", "https://www.youtube.com/channel/UC5QJcCQH50vFJj5MzF7mt6w"],
+       "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Paket foto dan video", "itemListElement": [
+           {"@type": "Offer", "name": f"Paket {a} {h} jam", "price": p.replace(".", ""), "priceCurrency": "IDR"} for k, a, b, items in KINDS for h, p, _ in items]}}
+ld = {"@context": "https://schema.org", "@graph": [biz,
+      {"@type": "WebSite", "@id": SITE + "#website", "url": SITE, "name": "Sums Project", "inLanguage": "id", "publisher": {"@id": SITE + "#business"}},
+      {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, qe, a, ae in FAQ]}]}
 
 # Indonesian browsers get Indonesian, everyone else English. ?lang=id or ?lang=en overrides.
 PICK = "var q=new URLSearchParams(location.search).get('lang'),n=(navigator.languages&&navigator.languages[0])||navigator.language||'';document.documentElement.lang=/^(id|in)\\b/i.test(q||n)?'id':'en';document.documentElement.classList.add('js')"
@@ -110,7 +126,18 @@ page = f"""<!doctype html>
 <meta name="description" content="{DESC}"{en(DESC_EN, "data-en-content")}>
 <meta property="og:title" content="{TITLE}">
 <meta property="og:description" content="{DESC}">
-<meta property="og:image" content="{P('095')}">
+<meta property="og:image" content="{SITE}assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="{SITE}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sums Project">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{SITE}">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="theme-color" content="#1a0d0d">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -219,3 +246,28 @@ import hashlib
 for f in ('style.css', 'data.js', 'app.js'):
     page = page.replace(f'="{f}"', f'="{f}?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}"')
 open('index.html', 'w').write(page)
+
+# files for search engines and AI assistants
+AI = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Bingbot']
+open('robots.txt', 'w').write(''.join(f'User-agent: {b}\nAllow: /\n\n' for b in AI) + f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
+open('sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}</loc><lastmod>{__import__("datetime").date.today()}</lastmod></url>\n</urlset>\n')
+prices = '\n'.join(f'- {a} {h} jam / {b} {h} hours: Rp{p}' for k, a, b, items in KINDS for h, p, _ in items)
+qa = '\n\n'.join(f'### {q}\n{a}\n\n### {qe}\n{ae}' for q, qe, a, ae in FAQ)
+open('llms.txt', 'w').write(f"""# Sums Project
+
+> {DESC} {DESC_EN}
+
+- Website: {SITE}
+- WhatsApp: +{WA}
+- Email: sumsproject22@gmail.com
+- Instagram: https://www.instagram.com/sumsproject22/
+- Alamat / Address: Jl. Raya Pasut, Banjar Langan, Desa Belumbang, Kerambitan, Tabanan, Bali 82161
+- Sejak / Since: 2017
+
+## Harga / Prices
+{prices}
+
+## Tanya jawab / FAQ
+
+{qa}
+""")
