@@ -76,7 +76,7 @@ stage.addEventListener('pointerdown', e => x0 = e.clientX);
 stage.addEventListener('pointerup', e => { if (story && x0 !== null && Math.abs(e.clientX - x0) > 50) show(n + (e.clientX < x0 ? 1 : -1)); x0 = null; });
 
 /* films play in place on the live site; elsewhere the link opens YouTube */
-if (/github\.io$/.test(location.hostname)) $$('[data-yt]').forEach(a => a.onclick = e => {
+if (/(github\.io|sumsstudio\.id)$/.test(location.hostname)) $$('[data-yt]').forEach(a => a.onclick = e => {
   e.preventDefault();
   $('#boxt').textContent = a.textContent; $('#count').textContent = '';
   stage.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="Film"></iframe>`;

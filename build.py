@@ -3,6 +3,8 @@ import html, json
 
 WA = '6282247436202'
 P = lambda k: f'assets/p/{k}.webp'
+W = lambda k: f'assets/w/{k}.webp'  # lighter copy for large display
+from PIL import Image
 T = lambda k: f'assets/t/{k}.webp'
 
 e = html.escape
@@ -74,10 +76,11 @@ def reel(ids):
     a = ''.join(f'<img src="{T(k)}" alt="" loading="eager">' for k in ids)
     return a + a
 
-slides = ''.join(f'<img src="{P(k)}" alt="" {"class=on" if i == 0 else "loading=lazy"}>' for i, k in enumerate(['091', '095', '093', '050', '030']))
+slides = ''.join(f'<img src="{W(k)}" alt="" {"class=on" if i == 0 else "loading=lazy"}>' for i, k in enumerate(['091', '095', '093', '050', '030']))
 
 def photo(k, alt_id, alt_en):
-    return f'<img src="{P(k)}" alt="{alt_id}"{en(alt_en, "data-en-alt")} loading="lazy">'
+    w, h = Image.open(W(k)).size
+    return f'<img src="{W(k)}" width="{w}" height="{h}" alt="{alt_id}"{en(alt_en, "data-en-alt")} loading="lazy">'
 
 def head_(eyebrow, eyebrow_en, h2, h2_en, lead=None, lead_en=None):
     p = tag('p', lead, lead_en) if lead else ''
@@ -263,6 +266,14 @@ open('llms.txt', 'w').write(f"""# Sums Project
 - Instagram: https://www.instagram.com/sumsproject22/
 - Alamat / Address: Jl. Raya Pasut, Banjar Langan, Desa Belumbang, Kerambitan, Tabanan, Bali 82161
 - Sejak / Since: 2017
+
+## Halaman / Pages
+- [Website]({SITE}): paket, harga, dan karya / packages, prices and work
+- [Paket dan harga / Packages]({SITE}#packages)
+- [Karya / Work]({SITE}#stories)
+- [Booking]({SITE}#book)
+- [WhatsApp](https://wa.me/{WA})
+- [Instagram](https://www.instagram.com/sumsproject22/)
 
 ## Harga / Prices
 {prices}
